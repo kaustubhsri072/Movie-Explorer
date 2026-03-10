@@ -1,4 +1,4 @@
-Tue Mar 10 06:56:49 UTC 2026
+Tue Mar 10 06:58:07 UTC 2026
 Linux LinuxMachine 6.12.54-linuxkit #1 SMP Tue Nov  4 21:21:47 UTC 2025 aarch64 aarch64 aarch64 GNU/Linux
 uid=1000(cssuwbstudent) gid=1000(cssuwbstudent) groups=1000(cssuwbstudent),10(wheel)
 =====================================================
@@ -155,29 +155,34 @@ Done!
 [9/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/dvd.cpp.
 137305 warnings generated.
 [10/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/history.cpp.
-154653 warnings generated.
+154654 warnings generated.
 [11/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/inventory.cpp.
-174096 warnings generated.
+174095 warnings generated.
 [12/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/main.cpp.
-185406 warnings generated.
+185405 warnings generated.
 [13/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/mediafactory.cpp.
-192891 warnings generated.
+192890 warnings generated.
 [14/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/movie.cpp.
-204201 warnings generated.
+204200 warnings generated.
 [15/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/moviefactory.cpp.
-220550 warnings generated.
+220549 warnings generated.
 [16/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/movieloader.cpp.
-238317 warnings generated.
+238316 warnings generated.
 [17/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/return.cpp.
-258089 warnings generated.
+258088 warnings generated.
 [18/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/showinventory.cpp.
-275162 warnings generated.
+275161 warnings generated.
 [19/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/store.cpp.
-292218 warnings generated.
+292217 warnings generated.
 [20/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/store_test.cpp.
-310280 warnings generated.
-Suppressed 310280 warnings (310280 in non-user code).
+310279 warnings generated.
+/home/cssuwbstudent/kausri72/movies-kaustubhsri072/history.cpp:27:34: error: all parameters should be named in a function [readability-named-parameter,-warnings-as-errors]
+   27 | bool History::execute(Inventory &, vector<Customer> &customers) {
+      |                                  ^
+      |                                   /*inventory*/
+Suppressed 310278 warnings (310278 in non-user code).
 Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+1 warning treated as error
 =====================================================
 4. Checking formatting using clang-format tool
    FIX all formatting issues if there are any shown below
@@ -202,6 +207,12 @@ Running clang-format on ./return.cpp
 Running clang-format on ./showinventory.cpp
 Running clang-format on ./store.cpp
 Running clang-format on ./store_test.cpp
+25,27c25
+< void testStore2() {
+<   
+< }
+---
+> void testStore2() {}
 =====================================================
 5. Checking for memory leaks using g++
    FIX all memory leaks if there are any shown below
@@ -211,22 +222,22 @@ Running clang-format on ./store_test.cpp
     If you get a message saying "definitely lost", fix it
     If you get a message saying "All heap blocks were freed -- no leaks are possible", you are good
 =====================================================
-==35010== Memcheck, a memory error detector
-==35010== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
-==35010== Using Valgrind-3.23.0 and LibVEX; rerun with -h for copyright info
-==35010== Command: ./a.out
-==35010== Parent PID: 34526
-==35010== 
-==35010== 
-==35010== HEAP SUMMARY:
-==35010==     in use at exit: 0 bytes in 0 blocks
-==35010==   total heap usage: 867 allocs, 867 frees, 212,126 bytes allocated
-==35010== 
-==35010== All heap blocks were freed -- no leaks are possible
-==35010== 
-==35010== For lists of detected and suppressed errors, rerun with: -s
-==35010== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-Tue Mar 10 06:57:19 UTC 2026
+==36053== Memcheck, a memory error detector
+==36053== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==36053== Using Valgrind-3.23.0 and LibVEX; rerun with -h for copyright info
+==36053== Command: ./a.out
+==36053== Parent PID: 35573
+==36053== 
+==36053== 
+==36053== HEAP SUMMARY:
+==36053==     in use at exit: 0 bytes in 0 blocks
+==36053==   total heap usage: 871 allocs, 871 frees, 213,176 bytes allocated
+==36053== 
+==36053== All heap blocks were freed -- no leaks are possible
+==36053== 
+==36053== For lists of detected and suppressed errors, rerun with: -s
+==36053== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+Tue Mar 10 06:58:37 UTC 2026
 =====================================================
 To create an output.txt file with all the output from this script
 Run the below command

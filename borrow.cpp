@@ -2,9 +2,13 @@
 #include "commandfactory.h"
 #include "customer.h"
 #include "inventory.h"
+#include "mediafactory.h"
 #include "movie.h"
+#include "moviefactory.h"
 #include <iostream>
 #include <sstream>
+
+using namespace std;
 
 bool Borrow::registered = Borrow::registerSelf();
 
@@ -20,12 +24,14 @@ unique_ptr<Command> Borrow::create(const string &line) {
   char genre;
   int custId;
   iss >> cmd >> custId >> media >> genre;
-  string movieKey;
-  getline(iss, movieKey);
-  if (!movieKey.empty() && movieKey[0] == ' ') {
-    movieKey = movieKey.substr(1);
+
+  string key;
+  getline(iss, key);
+  if (!key.empty() && key[0] == ' ') {
+    key = key.substr(1);
   }
-  return unique_ptr<Borrow>(new Borrow(custId, media, genre, movieKey));
+
+  return unique_ptr<Borrow>(new Borrow(custId, media, genre, key));
 }
 
 Borrow::Borrow(int customerId, char mediaType, char genreCode,
@@ -36,21 +42,21 @@ Borrow::Borrow(int customerId, char mediaType, char genreCode,
 bool Borrow::execute(Inventory &inventory, vector<Customer> &customers) {
   errorMessage.clear();
 
-  if (mediaType != 'D') {
+  if (!MediaFactory::instance().isRegistered(mediaType)) {
     errorMessage = "Invalid media type " + string(1, mediaType) +
-                   ", discarding line:  " + string(1, genreCode) +
-                   (movieKey.empty() ? "" : " " + movieKey);
+                   ", discarding line:  " + string(1, genreCode) + " " +
+                   movieKey;
     return false;
   }
 
-  if (genreCode != 'F' && genreCode != 'D' && genreCode != 'C') {
+  if (!MovieFactory::instance().isRegistered(genreCode)) {
     errorMessage = "Invalid movie type " + string(1, genreCode) +
                    ", discarding line:  " + movieKey;
     return false;
   }
 
   Customer *customerPtr = nullptr;
-  for (auto &c : customers) { // must be reference
+  for (auto &c : customers) {
     if (c.getId() == customerId) {
       customerPtr = &c;
       break;
@@ -64,8 +70,8 @@ bool Borrow::execute(Inventory &inventory, vector<Customer> &customers) {
     return false;
   }
 
-  auto movie = inventory.findMovie(genreCode, movieKey);
-  if (movie == nullptr) {
+  shared_ptr<Movie> movie = inventory.findMovie(genreCode, movieKey);
+  if (!movie) {
     errorMessage = "Invalid movie  for customer " + customerPtr->getName() +
                    ", discarding line: ";
     return false;
@@ -73,8 +79,8 @@ bool Borrow::execute(Inventory &inventory, vector<Customer> &customers) {
 
   if (movie->getStock() <= 0) {
     cout << "==========================\n";
-    cout << customerPtr->getName() << " could NOT borrow " << movie->getTitle()
-         << ", out of stock: \n";
+    cout << customerPtr->getName() << " cannot borrow " << movie->getTitle()
+         << " (out of stock)\n";
     cout << "==========================\n";
     return false;
   }

@@ -1,4 +1,4 @@
-Mon Mar  9 09:56:52 UTC 2026
+Tue Mar 10 06:56:49 UTC 2026
 Linux LinuxMachine 6.12.54-linuxkit #1 SMP Tue Nov  4 21:21:47 UTC 2025 aarch64 aarch64 aarch64 GNU/Linux
 uid=1000(cssuwbstudent) gid=1000(cssuwbstudent) groups=1000(cssuwbstudent),10(wheel)
 =====================================================
@@ -63,13 +63,13 @@ Invalid customer ID 1234, discarding line:  D C 2 1971 Malcolm McDowell
 Invalid movie  for customer Mouse Minnie, discarding line: 
 Invalid media type Z, discarding line:  F Fargo, 1996
 ==========================
-Lizard Larry could NOT borrow Harold and Maude, out of stock: 
+Lizard Larry cannot borrow Harold and Maude (out of stock)
 ==========================
 ==========================
-Witch Wicked could NOT borrow Harold and Maude, out of stock: 
+Witch Wicked cannot borrow Harold and Maude (out of stock)
 ==========================
 ==========================
-Spider Sammy could NOT borrow Harold and Maude, out of stock: 
+Spider Sammy cannot borrow Harold and Maude (out of stock)
 ==========================
 Invalid movie  for customer Mouse Minnie, discarding line: 
 ==========================
@@ -136,43 +136,47 @@ Done!
 3. clang-tidy warnings are fixed
    FIX all warnings if there are any shown below
 =====================================================
-[1/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/borrow.cpp.
-17351 warnings generated.
-[2/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/classics.cpp.
-33687 warnings generated.
-[3/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/comedy.cpp.
-50023 warnings generated.
-[4/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/commandfactory.cpp.
-67373 warnings generated.
-[5/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/commandprocessor.cpp.
-85144 warnings generated.
-[6/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/customer.cpp.
-97356 warnings generated.
-[7/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/customerloader.cpp.
-111092 warnings generated.
-[8/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/drama.cpp.
-127428 warnings generated.
-[9/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/history.cpp.
-144776 warnings generated.
-[10/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/inventory.cpp.
-164219 warnings generated.
-[11/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/main.cpp.
-175529 warnings generated.
-[12/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/movie.cpp.
-186839 warnings generated.
-[13/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/moviefactory.cpp.
-203187 warnings generated.
-[14/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/movieloader.cpp.
-220954 warnings generated.
-[15/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/return.cpp.
-238305 warnings generated.
-[16/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/showinventory.cpp.
-255378 warnings generated.
-[17/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/store.cpp.
-272434 warnings generated.
-[18/18] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/store_test.cpp.
-290496 warnings generated.
-Suppressed 290496 warnings (290496 in non-user code).
+[1/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/borrow.cpp.
+19772 warnings generated.
+[2/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/classics.cpp.
+36108 warnings generated.
+[3/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/comedy.cpp.
+52444 warnings generated.
+[4/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/commandfactory.cpp.
+69794 warnings generated.
+[5/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/commandprocessor.cpp.
+87565 warnings generated.
+[6/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/customer.cpp.
+99777 warnings generated.
+[7/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/customerloader.cpp.
+113513 warnings generated.
+[8/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/drama.cpp.
+129849 warnings generated.
+[9/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/dvd.cpp.
+137305 warnings generated.
+[10/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/history.cpp.
+154653 warnings generated.
+[11/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/inventory.cpp.
+174096 warnings generated.
+[12/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/main.cpp.
+185406 warnings generated.
+[13/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/mediafactory.cpp.
+192891 warnings generated.
+[14/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/movie.cpp.
+204201 warnings generated.
+[15/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/moviefactory.cpp.
+220550 warnings generated.
+[16/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/movieloader.cpp.
+238317 warnings generated.
+[17/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/return.cpp.
+258089 warnings generated.
+[18/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/showinventory.cpp.
+275162 warnings generated.
+[19/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/store.cpp.
+292218 warnings generated.
+[20/20] Processing file /home/cssuwbstudent/kausri72/movies-kaustubhsri072/store_test.cpp.
+310280 warnings generated.
+Suppressed 310280 warnings (310280 in non-user code).
 Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 =====================================================
 4. Checking formatting using clang-format tool
@@ -186,9 +190,11 @@ Running clang-format on ./commandprocessor.cpp
 Running clang-format on ./customer.cpp
 Running clang-format on ./customerloader.cpp
 Running clang-format on ./drama.cpp
+Running clang-format on ./dvd.cpp
 Running clang-format on ./history.cpp
 Running clang-format on ./inventory.cpp
 Running clang-format on ./main.cpp
+Running clang-format on ./mediafactory.cpp
 Running clang-format on ./movie.cpp
 Running clang-format on ./moviefactory.cpp
 Running clang-format on ./movieloader.cpp
@@ -205,22 +211,22 @@ Running clang-format on ./store_test.cpp
     If you get a message saying "definitely lost", fix it
     If you get a message saying "All heap blocks were freed -- no leaks are possible", you are good
 =====================================================
-==67438== Memcheck, a memory error detector
-==67438== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
-==67438== Using Valgrind-3.23.0 and LibVEX; rerun with -h for copyright info
-==67438== Command: ./a.out
-==67438== Parent PID: 66991
-==67438== 
-==67438== 
-==67438== HEAP SUMMARY:
-==67438==     in use at exit: 0 bytes in 0 blocks
-==67438==   total heap usage: 854 allocs, 854 frees, 211,665 bytes allocated
-==67438== 
-==67438== All heap blocks were freed -- no leaks are possible
-==67438== 
-==67438== For lists of detected and suppressed errors, rerun with: -s
-==67438== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-Mon Mar  9 09:57:19 UTC 2026
+==35010== Memcheck, a memory error detector
+==35010== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==35010== Using Valgrind-3.23.0 and LibVEX; rerun with -h for copyright info
+==35010== Command: ./a.out
+==35010== Parent PID: 34526
+==35010== 
+==35010== 
+==35010== HEAP SUMMARY:
+==35010==     in use at exit: 0 bytes in 0 blocks
+==35010==   total heap usage: 867 allocs, 867 frees, 212,126 bytes allocated
+==35010== 
+==35010== All heap blocks were freed -- no leaks are possible
+==35010== 
+==35010== For lists of detected and suppressed errors, rerun with: -s
+==35010== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+Tue Mar 10 06:57:19 UTC 2026
 =====================================================
 To create an output.txt file with all the output from this script
 Run the below command

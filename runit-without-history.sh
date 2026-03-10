@@ -15,9 +15,9 @@ rm ./a.out 2>/dev/null
 
 g++ -std=c++11 -g -Wall -Wextra -Wno-sign-compare \
   main.cpp store.cpp store_test.cpp inventory.cpp customer.cpp \
-  movie.cpp classics.cpp comedy.cpp drama.cpp \
+  movie.cpp classics.cpp comedy.cpp drama.cpp dvd.cpp \
   borrow.cpp return.cpp showinventory.cpp \
-  commandfactory.cpp moviefactory.cpp \
+  commandfactory.cpp moviefactory.cpp mediafactory.cpp \
   customerloader.cpp movieloader.cpp commandprocessor.cpp
 
 if [ $? -eq 0 ]; then

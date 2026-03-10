@@ -42,12 +42,11 @@ shared_ptr<Movie> Classics::create(const string &line) {
 
 Classics::Classics(int stock, const string &director, const string &title,
                    const string &actor, int month, int year)
-    : Movie(stock, director, title, year), actor(actor), month(month) {}
+    : Movie(stock, director, title, year, 2), actor(actor), month(month) {}
 
 char Classics::getGenreCode() const { return 'C'; }
 
 string Classics::getKey() const {
-  // Match command format: month year actor
   return to_string(month) + " " + to_string(getYear()) + " " + actor;
 }
 

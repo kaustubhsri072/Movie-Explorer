@@ -24,7 +24,7 @@ unique_ptr<Command> History::create(const string &line) {
 
 History::History(int customerId) : customerId(customerId) {}
 
-bool History::execute(Inventory & /*inventory*/, vector<Customer> &customers) {
+bool History::execute(Inventory &, vector<Customer> &customers) {
   Customer *customerPtr = nullptr;
   for (auto &c : customers) {
     if (c.getId() == customerId) {

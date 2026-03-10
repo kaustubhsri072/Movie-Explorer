@@ -4,6 +4,7 @@
 #include "command.h"
 #include <memory>
 #include <string>
+#include <vector>
 
 using namespace std;
 
@@ -17,13 +18,12 @@ private:
 
   static bool registered;
   static bool registerSelf();
+  static std::unique_ptr<Command> create(const string &line);
 
-public:
   Borrow(int customerId, char mediaType, char genreCode,
          const string &movieKey);
 
-  static unique_ptr<Command> create(const string &line);
-
+public:
   bool execute(Inventory &inventory, vector<Customer> &customers) override;
   void setErrorMessage(const string &msg) override;
   string getErrorMessage() const override;

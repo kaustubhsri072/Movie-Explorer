@@ -13,6 +13,10 @@ void MovieFactory::registerMovie(char code, Creator creator) {
   registry[code] = creator;
 }
 
+bool MovieFactory::isRegistered(char code) const {
+  return registry.find(code) != registry.end();
+}
+
 shared_ptr<Movie> MovieFactory::createMovie(const string &line) {
   if (line.empty()) {
     return nullptr;

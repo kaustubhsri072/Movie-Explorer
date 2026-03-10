@@ -19,23 +19,24 @@ shared_ptr<Movie> Inventory::findMovie(char genre, const string &key) const {
 }
 
 void Inventory::displayInventory(ostream &out) const {
-  const vector<char> order = {'F', 'D', 'C'};
-
   out << "==========================\n";
-  for (char genre : order) {
-    auto it = moviesByGenre.find(genre);
-    if (it == moviesByGenre.end() || it->second.empty()) {
-      continue;
-    }
 
-    vector<shared_ptr<Movie>> v = it->second;
-    sort(v.begin(), v.end(),
-         [](const shared_ptr<Movie> &a, const shared_ptr<Movie> &b) {
-           return a->comesBefore(*b);
-         });
-
-    for (const auto &movie : v) {
-      movie->display(out);
+  vector<shared_ptr<Movie>> all;
+  for (const auto &entry : moviesByGenre) {
+    for (const auto &m : entry.second) {
+      all.push_back(m);
     }
+  }
+
+  sort(all.begin(), all.end(),
+       [](const shared_ptr<Movie> &a, const shared_ptr<Movie> &b) {
+         if (a->getGenreOrder() != b->getGenreOrder()) {
+           return a->getGenreOrder() < b->getGenreOrder();
+         }
+         return a->comesBefore(*b);
+       });
+
+  for (const auto &movie : all) {
+    movie->display(out);
   }
 }

@@ -12,7 +12,7 @@ bool ShowInventory::registerSelf() {
   return true;
 }
 
-unique_ptr<Command> ShowInventory::create(const string & /*line*/) {
+unique_ptr<Command> ShowInventory::create(const string & /*unused*/) {
   return unique_ptr<ShowInventory>(new ShowInventory());
 }
 

@@ -37,7 +37,7 @@ shared_ptr<Movie> Drama::create(const string &line) {
 }
 
 Drama::Drama(int stock, const string &director, const string &title, int year)
-    : Movie(stock, director, title, year) {}
+    : Movie(stock, director, title, year, 1) {}
 
 char Drama::getGenreCode() const { return 'D'; }
 

@@ -8,10 +8,6 @@
 using namespace std;
 
 class Drama : public Movie {
-private:
-  static bool registered;
-  static bool registerSelf();
-
 public:
   Drama(int stock, const string &director, const string &title, int year);
 
@@ -23,6 +19,10 @@ public:
   void display(ostream &out) const override;
   bool comesBefore(const Movie &other) const override;
   const char *genreName() const override;
+
+private:
+  static bool registered;
+  static bool registerSelf();
 };
 
 #endif

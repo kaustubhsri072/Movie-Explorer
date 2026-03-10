@@ -37,7 +37,7 @@ shared_ptr<Movie> Comedy::create(const string &line) {
 }
 
 Comedy::Comedy(int stock, const string &director, const string &title, int year)
-    : Movie(stock, director, title, year) {}
+    : Movie(stock, director, title, year, 0) {}
 
 char Comedy::getGenreCode() const { return 'F'; }
 

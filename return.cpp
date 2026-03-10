@@ -2,7 +2,9 @@
 #include "commandfactory.h"
 #include "customer.h"
 #include "inventory.h"
+#include "mediafactory.h"
 #include "movie.h"
+#include "moviefactory.h"
 #include <iostream>
 #include <sstream>
 
@@ -22,12 +24,14 @@ unique_ptr<Command> Return::create(const string &line) {
   char genre;
   int custId;
   iss >> cmd >> custId >> media >> genre;
-  string movieKey;
-  getline(iss, movieKey);
-  if (!movieKey.empty() && movieKey[0] == ' ') {
-    movieKey = movieKey.substr(1);
+
+  string key;
+  getline(iss, key);
+  if (!key.empty() && key[0] == ' ') {
+    key = key.substr(1);
   }
-  return unique_ptr<Return>(new Return(custId, media, genre, movieKey));
+
+  return unique_ptr<Return>(new Return(custId, media, genre, key));
 }
 
 Return::Return(int customerId, char mediaType, char genreCode,
@@ -38,14 +42,14 @@ Return::Return(int customerId, char mediaType, char genreCode,
 bool Return::execute(Inventory &inventory, vector<Customer> &customers) {
   errorMessage.clear();
 
-  if (mediaType != 'D') {
+  if (!MediaFactory::instance().isRegistered(mediaType)) {
     errorMessage = "Invalid media type " + string(1, mediaType) +
-                   ", discarding line:  " + string(1, genreCode) +
-                   (movieKey.empty() ? "" : " " + movieKey);
+                   ", discarding line:  " + string(1, genreCode) + " " +
+                   movieKey;
     return false;
   }
 
-  if (genreCode != 'F' && genreCode != 'D' && genreCode != 'C') {
+  if (!MovieFactory::instance().isRegistered(genreCode)) {
     errorMessage = "Invalid movie type " + string(1, genreCode) +
                    ", discarding line:  " + movieKey;
     return false;
@@ -66,10 +70,28 @@ bool Return::execute(Inventory &inventory, vector<Customer> &customers) {
     return false;
   }
 
-  auto movie = inventory.findMovie(genreCode, movieKey);
+  shared_ptr<Movie> movie = inventory.findMovie(genreCode, movieKey);
   if (!movie) {
     errorMessage = "Invalid movie  for customer " + customerPtr->getName() +
                    ", discarding line: ";
+    return false;
+  }
+
+  int borrowCount = 0;
+  int returnCount = 0;
+  const vector<Transaction> &history = customerPtr->getHistory();
+
+  for (const auto &t : history) {
+    if (t.genreCode == genreCode && t.movieKey == movie->getKey()) {
+      if (t.isBorrow) {
+        ++borrowCount;
+      } else {
+        ++returnCount;
+      }
+    }
+  }
+
+  if (borrowCount <= returnCount) {
     return false;
   }
 

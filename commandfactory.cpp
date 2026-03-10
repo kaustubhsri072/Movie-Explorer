@@ -21,13 +21,11 @@ unique_ptr<Command> CommandFactory::createCommand(const string &line) {
   char commandCode = line[0];
   auto it = registry.find(commandCode);
   if (it == registry.end()) {
-    // Keep X-line as: "...line: "
-    // Keep Z-line as: "...line:  1000 D C ..."
     if (line.size() <= 1) {
       cerr << "Unknown command type: " << commandCode
            << ", discarding line: " << "\n";
     } else {
-      string rest = line.substr(2); // after "<cmd><space>"
+      string rest = line.substr(2);
       cerr << "Unknown command type: " << commandCode
            << ", discarding line:  " << rest << "\n";
     }

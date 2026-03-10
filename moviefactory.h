@@ -16,6 +16,7 @@ public:
   static MovieFactory &instance();
   void registerMovie(char code, Creator creator);
   shared_ptr<Movie> createMovie(const string &line);
+  bool isRegistered(char code) const;
 
 private:
   MovieFactory() = default;

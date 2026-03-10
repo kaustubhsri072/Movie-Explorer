@@ -8,13 +8,6 @@
 using namespace std;
 
 class Classics : public Movie {
-private:
-  string actor;
-  int month;
-
-  static bool registered;
-  static bool registerSelf();
-
 public:
   Classics(int stock, const string &director, const string &title,
            const string &actor, int month, int year);
@@ -30,6 +23,13 @@ public:
 
   const string &getActor() const;
   int getMonth() const;
+
+private:
+  string actor;
+  int month;
+
+  static bool registered;
+  static bool registerSelf();
 };
 
 #endif

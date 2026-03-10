@@ -22,10 +22,6 @@ void testStore1() {
   assert(out.str() == result);
 }
 
-void testStore2() {
-  
-}
-
 void testStoreFinal() {
   Store store;
   store.loadMovies("data4movies.txt");
@@ -35,6 +31,5 @@ void testStoreFinal() {
 
 void testAll() {
   testStore1();
-  testStore2();
   testStoreFinal();
 }
